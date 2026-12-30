@@ -55,3 +55,7 @@ _预览/
 /部署步骤说明.md
 /start_backend.ps1
 /web/public/health.html
+/backend/META-INF/
+/backend/stderr.txt
+/backend/stdout.txt
+/backend/update_jar.py.legacy

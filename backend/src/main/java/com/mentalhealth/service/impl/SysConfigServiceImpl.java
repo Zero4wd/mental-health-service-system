@@ -1,5 +1,6 @@
 package com.mentalhealth.service.impl;
 
+import com.mentalhealth.common.BusinessException;
 import com.mentalhealth.entity.SysConfig;
 import com.mentalhealth.entity.SystemLog;
 import com.mentalhealth.mapper.SysConfigMapper;
@@ -31,11 +32,21 @@ public class SysConfigServiceImpl implements SysConfigService {
 
     @Override
     public List<SysConfig> list() {
-        return configMapper.selectAll();
+        // 敏感密钥不通过通用配置列表返回，统一由 /admin/ai-config 脱敏接口管理
+        List<SysConfig> result = new ArrayList<>();
+        for (SysConfig c : configMapper.selectAll()) {
+            if (!"ai.api-key".equals(c.getConfigKey())) {
+                result.add(c);
+            }
+        }
+        return result;
     }
 
     @Override
     public void set(SysConfig config) {
+        if ("ai.api-key".equals(config.getConfigKey())) {
+            throw new BusinessException("API Key 请通过「AI 对话配置」功能维护");
+        }
         SysConfig exist = configMapper.selectByKey(config.getConfigKey());
         if (exist != null) {
             exist.setConfigValue(config.getConfigValue());

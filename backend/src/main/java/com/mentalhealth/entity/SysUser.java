@@ -1,10 +1,13 @@
 package com.mentalhealth.entity;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.LocalDateTime;
 
 
 public class SysUser extends BaseEntity {
 
             private String username;
+      /** 密码哈希仅允许反序列化写入，禁止通过 JSON 接口返回给前端 */
+      @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
       private String password;
       private String nickname;
       private String realName;

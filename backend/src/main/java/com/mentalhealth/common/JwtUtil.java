@@ -17,17 +17,21 @@ import java.util.Date;
 @Component
 public class JwtUtil {
 
-    // 优先读取环境变量 JWT_SECRET，不存在则用配置文件值
+    // 优先读取环境变量 JWT_SECRET，不存在则读取 application.yml 中的 jwt.secret
     // 生产部署示例：export JWT_SECRET=your-production-secret-here
-    private final String secret = System.getenv("JWT_SECRET") != null
-            ? System.getenv("JWT_SECRET")
-            : "mental-health-system-secret-key-2026-0808-marvis-mentalhealth";
+    @Value("${jwt.secret}")
+    private String configSecret;
 
     @Value("${jwt.expire:86400000}")
     private long expire;
 
+    private String secret() {
+        String env = System.getenv("JWT_SECRET");
+        return (env != null && !env.isBlank()) ? env : configSecret;
+    }
+
     private SecretKey key() {
-        return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+        return Keys.hmacShaKeyFor(secret().getBytes(StandardCharsets.UTF_8));
     }
 
     /** 生成 token */
