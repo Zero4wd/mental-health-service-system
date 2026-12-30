@@ -155,7 +155,7 @@ public class AuthServiceImpl implements AuthService {
         if (smsError != null) {
             throw new BusinessException("短信发送失败: " + smsError);
         }
-        logService.add(user.getId(), "找回密码", "发送验证码至手机：" + maskPhone(user.getPhone()) + "，验证码：" + code, null);
+        logService.add(user.getId(), "找回密码", "发送验证码至手机：" + maskPhone(user.getPhone()), null);
         Map<String, Object> result = new HashMap<>();
         result.put("expireSeconds", 600);
         return result;

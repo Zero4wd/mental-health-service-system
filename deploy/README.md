@@ -108,20 +108,22 @@ bash deploy/scripts/health-check.sh
 | **nginx 托管前端 + 反代 `/api/`** | 前端 `baseURL='/api'` 是相对路径，同域部署零跨域、不改一行代码 |
 | **数据库每日备份** | 演示数据丢失不可逆；备份脚本带自校验与过期清理 |
 
-## 当前试用机与长期机的差异
+## 轻量验证环境与生产推荐配置对照
 
-| 项 | 试用机（现在） | 长期服务器（目标） |
+快速验证时可采用轻量部署方式，正式长期运行推荐切换为标准生产配置（由 `deploy/scripts/` 与 `secrets.env` 模板支持）：
+
+| 项 | 轻量验证环境 | 生产推荐配置 |
 |---|---|---|
-| 系统 | Alibaba Cloud Linux 3 | 同（`init-server.sh` 自动识别 yum/apt） |
-| 数据库 | MariaDB 10.5，root 账号 | MariaDB/MySQL，`mentalhealth` 专用账号 |
-| 应用目录 | `/home/admin/mental-health` | `/opt/mental-health` |
-| 运行用户 | `admin` | `mentalhealth`（系统用户，无登录 shell） |
-| 进程管理 | nohup | systemd |
-| 密钥 | 明文在 `restart.sh` 命令行 | `/etc/mental-health/secrets.env`（600） |
-| 证书续期 | 无定时器 | certbot 定时器（待配置） |
-| 数据备份 | 无 | 每日 03:17 mysqldump，保留 7 份 |
+| 系统 | Alibaba Cloud Linux 3 / Ubuntu | 同（`init-server.sh` 自动识别 yum/apt） |
+| 数据库 | MariaDB / MySQL | MariaDB / MySQL，`mentalhealth` 专用账号 |
+| 应用目录 | 自定义目录 | `/opt/mental-health` |
+| 运行用户 | 普通用户 | `mentalhealth`（系统用户，无登录 shell） |
+| 进程管理 | nohup / 脚本托管 | systemd |
+| 密钥管理 | 环境变量注入 | `/etc/mental-health/secrets.env`（权限 600） |
+| 证书续期 | 手动更新证书 | certbot 定时续期 |
+| 数据备份 | 手动导出 | 每日 mysqldump 定时备份与过期清理 |
 
-**迁移步骤见 `docs/部署手册.md` 的「从试用机迁移」章节。**
+**从验证环境迁移到标准生产配置的步骤见 `docs/部署手册.md`。**
 
 ## 注意事项
 

@@ -26,24 +26,43 @@ public final class CodeStore {
         return entry.sendTimes < maxTimes;
     }
 
+    /** 同一验证码最多允许校验错误的次数，超过即作废，防止 6 位验证码被暴力枚举 */
+    private static final int MAX_VERIFY_FAILURES = 5;
+
     public static void put(String account, String code, int expireMinutes) {
         CodeEntry entry = STORE.computeIfAbsent(account, k -> new CodeEntry());
-        entry.code = code;
-        entry.expireTime = LocalDateTime.now().plusMinutes(expireMinutes);
-        if (entry.firstSendTime == null || entry.firstSendTime.plusMinutes(5).isBefore(LocalDateTime.now())) {
-            entry.firstSendTime = LocalDateTime.now();
-            entry.sendTimes = 1;
-        } else {
-            entry.sendTimes++;
+        synchronized (entry) {
+            entry.code = code;
+            entry.expireTime = LocalDateTime.now().plusMinutes(expireMinutes);
+            entry.failTimes = 0;
+            if (entry.firstSendTime == null || entry.firstSendTime.plusMinutes(5).isBefore(LocalDateTime.now())) {
+                entry.firstSendTime = LocalDateTime.now();
+                entry.sendTimes = 1;
+            } else {
+                entry.sendTimes++;
+            }
         }
     }
 
     public static boolean verify(String account, String code) {
         CodeEntry entry = STORE.get(account);
-        if (entry == null || entry.code == null || code == null || !entry.code.equals(code)) {
+        if (entry == null) {
             return false;
         }
-        return entry.expireTime != null && !entry.expireTime.isBefore(LocalDateTime.now());
+        synchronized (entry) {
+            if (entry.code == null || entry.expireTime == null || entry.expireTime.isBefore(LocalDateTime.now())) {
+                STORE.remove(account, entry);
+                return false;
+            }
+            if (code != null && entry.code.equals(code)) {
+                return true;
+            }
+            entry.failTimes++;
+            if (entry.failTimes >= MAX_VERIFY_FAILURES) {
+                STORE.remove(account, entry);
+            }
+            return false;
+        }
     }
 
     public static void remove(String account) {
@@ -55,5 +74,6 @@ public final class CodeStore {
         LocalDateTime expireTime;
         LocalDateTime firstSendTime;
         int sendTimes;
+        int failTimes;
     }
 }
