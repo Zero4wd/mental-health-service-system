@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/mhColorBgPage"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="今天的心情怎么样？"
+            android:textColor="?attr/mhColorTextPrimary"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/rgMood"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbHappy"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="开心"
+                android:textColor="?attr/mhColorTextPrimary" />
+
+            <RadioButton
+                android:id="@+id/rbCalm"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="平静"
+                android:textColor="?attr/mhColorTextPrimary" />
+
+            <RadioButton
+                android:id="@+id/rbLow"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="低落"
+                android:textColor="?attr/mhColorTextPrimary" />
+
+            <RadioButton
+                android:id="@+id/rbAnxious"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="焦虑"
+                android:textColor="?attr/mhColorTextPrimary" />
+
+            <RadioButton
+                android:id="@+id/rbAngry"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="愤怒"
+                android:textColor="?attr/mhColorTextPrimary" />
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="此刻的情绪标签（可多选）"
+            android:textColor="?attr/mhColorTextPrimary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical">
+
+            <CheckBox
+                android:id="@+id/cbStudy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="学业压力大"
+                android:textColor="?attr/mhColorTextPrimary" />
+
+            <CheckBox
+                android:id="@+id/cbExam"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="考试焦虑"
+                android:textColor="?attr/mhColorTextPrimary" />
+
+            <CheckBox
+                android:id="@+id/cbRelation"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="人际关系困扰"
+                android:textColor="?attr/mhColorTextPrimary" />
+
+            <CheckBox
+                android:id="@+id/cbSleep"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="睡眠不佳"
+                android:textColor="?attr/mhColorTextPrimary" />
+
+            <CheckBox
+                android:id="@+id/cbLow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="情绪低落"
+                android:textColor="?attr/mhColorTextPrimary" />
+
+            <CheckBox
+                android:id="@+id/cbHappy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="心情不错"
+                android:textColor="?attr/mhColorTextPrimary" />
+
+            <CheckBox
+                android:id="@+id/cbRelax"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="需要放松"
+                android:textColor="?attr/mhColorTextPrimary" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="压力水平：1（轻松）- 5（非常大）"
+            android:textColor="?attr/mhColorTextPrimary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <SeekBar
+            android:id="@+id/seekStress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="4"
+            android:progress="0" />
+
+        <EditText
+            android:id="@+id/etSleep"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@color/white"
+            android:hint="昨晚睡眠时长（小时）"
+            android:inputType="numberDecimal"
+            android:padding="14dp"
+            android:textColor="?attr/mhColorTextPrimary"
+            android:textColorHint="?attr/mhColorTextSecondary"
+            android:textSize="15sp" />
+
+        <EditText
+            android:id="@+id/etStudy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@color/white"
+            android:hint="学习状态评分 1-5（数值越大越好，可不填）"
+            android:inputType="number"
+            android:maxLength="1"
+            android:padding="14dp"
+            android:textColor="?attr/mhColorTextPrimary"
+            android:textColorHint="?attr/mhColorTextSecondary"
+            android:textSize="15sp" />
+
+        <EditText
+            android:id="@+id/etDesc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@color/white"
+            android:gravity="top"
+            android:hint="补充描述（可选）"
+            android:inputType="textMultiLine"
+            android:minLines="3"
+            android:padding="14dp"
+            android:textColor="?attr/mhColorTextPrimary"
+            android:textColorHint="?attr/mhColorTextSecondary"
+            android:textSize="15sp" />
+
+        <Button
+            android:id="@+id/btnSubmit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="提交打卡"
+            android:textColor="@color/white" />
+
+    </LinearLayout>
+</ScrollView>

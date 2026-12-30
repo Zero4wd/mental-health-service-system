@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/mhColorBgPage"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="求助"
+            android:textColor="?attr/mhColorTextPrimary"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="如果你正面临困扰，请告诉我们，我们会尽快为你提供帮助。你的信息将被严格保密。"
+            android:textColor="?attr/mhColorTextSecondary"
+            android:textSize="13sp" />
+
+        <RadioGroup
+            android:id="@+id/rgType"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbHelp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="紧急求助"
+                android:textColor="?attr/mhColorTextPrimary"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/rbFeedback"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:text="意见反馈"
+                android:textColor="?attr/mhColorTextPrimary"
+                android:textSize="14sp" />
+        </RadioGroup>
+
+        <EditText
+            android:id="@+id/etContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@color/white"
+            android:gravity="top"
+            android:hint="请描述你需要帮助的内容"
+            android:inputType="textMultiLine"
+            android:minLines="5"
+            android:padding="14dp"
+            android:textColor="?attr/mhColorTextPrimary"
+            android:textColorHint="?attr/mhColorTextSecondary"
+            android:textSize="15sp" />
+
+        <EditText
+            android:id="@+id/etContact"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@color/white"
+            android:hint="联系方式（手机号 / 邮箱，便于我们联系你）"
+            android:inputType="text"
+            android:padding="14dp"
+            android:textColor="?attr/mhColorTextPrimary"
+            android:textColorHint="?attr/mhColorTextSecondary"
+            android:textSize="15sp" />
+
+        <Button
+            android:id="@+id/btnSubmit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="提交求助"
+            android:textColor="@color/white" />
+
+    </LinearLayout>
+</ScrollView>

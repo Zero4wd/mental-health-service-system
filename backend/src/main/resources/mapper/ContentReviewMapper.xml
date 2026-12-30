@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mentalhealth.mapper.ContentReviewMapper">
+
+    <sql id="cols">id, content_type, content_id, status, reviewer_id, review_comment, review_time</sql>
+
+    <insert id="insert" parameterType="com.mentalhealth.entity.ContentReview" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO content_review (content_type, content_id, status, reviewer_id, review_comment, review_time)
+        VALUES (#{contentType}, #{contentId}, #{status}, #{reviewerId}, #{reviewComment}, #{reviewTime})
+    </insert>
+
+    <select id="selectById" resultType="com.mentalhealth.entity.ContentReview">
+        SELECT <include refid="cols"/> FROM content_review WHERE id = #{id}
+    </select>
+
+    <select id="selectByStatus" resultType="com.mentalhealth.entity.ContentReview">
+        SELECT <include refid="cols"/> FROM content_review
+        <where>
+            <if test="status != null">AND status = #{status}</if>
+        </where>
+        ORDER BY id DESC
+    </select>
+
+    <select id="selectByContent" resultType="com.mentalhealth.entity.ContentReview">
+        SELECT <include refid="cols"/> FROM content_review
+        WHERE content_type = #{contentType} AND content_id = #{contentId} LIMIT 1
+    </select>
+
+    <update id="updateStatus">
+        UPDATE content_review
+        SET status = #{status}, reviewer_id = #{reviewerId}, review_comment = #{reviewComment}, review_time = #{reviewTime}
+        WHERE id = #{id}
+    </update>
+</mapper>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 主题可配置的颜色属性：由各主题 style 赋值，布局中通过 ?attr/ 引用 -->
+<resources>
+    <attr name="mhColorPrimary" format="color" />
+    <attr name="mhColorPrimaryDark" format="color" />
+    <attr name="mhColorPrimaryLight" format="color" />
+    <attr name="mhColorPrimarySoft" format="color" />
+    <attr name="mhColorPrimaryContainer" format="color" />
+    <attr name="mhColorAccent" format="color" />
+    <attr name="mhColorAccentSoft" format="color" />
+    <attr name="mhColorTextPrimary" format="color" />
+    <attr name="mhColorTextSecondary" format="color" />
+    <attr name="mhColorTextTertiary" format="color" />
+    <attr name="mhColorDivider" format="color" />
+    <attr name="mhColorBorderStrong" format="color" />
+    <attr name="mhColorSurfaceMuted" format="color" />
+    <attr name="mhColorSurfaceSunken" format="color" />
+    <attr name="mhColorBgPage" format="color" />
+    <attr name="mhColorChipBg" format="color" />
+    <attr name="mhColorRiskLow" format="color" />
+    <attr name="mhColorRiskMid" format="color" />
+    <attr name="mhColorRiskHigh" format="color" />
+    <attr name="mhColorRiskSevere" format="color" />
+</resources>

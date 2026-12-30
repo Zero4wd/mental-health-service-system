@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:name=".MentalApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:theme="@style/Theme.MentalHealth"
+        tools:targetApi="34">
+
+        <!-- 单 Activity + Fragment：首页承载底部导航 -->
+        <activity
+            android:name=".ui.activity.MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 独立页面 Activity -->
+        <activity android:name=".ui.activity.LoginActivity" />
+        <activity android:name=".ui.activity.RegisterActivity" />
+        <activity android:name=".ui.activity.ForgotPasswordActivity" />
+        <activity android:name=".ui.activity.MoodCheckinActivity" />
+        <activity android:name=".ui.activity.MoodTrendActivity" />
+        <activity android:name=".ui.activity.ScaleDetailActivity" />
+        <activity android:name=".ui.activity.AssessmentResultActivity" />
+        <activity android:name=".ui.activity.KnowledgeDetailActivity" />
+        <activity android:name=".ui.activity.ToolListActivity" />
+        <activity android:name=".ui.activity.ToolDetailActivity" />
+        <activity android:name=".ui.activity.RecommendationActivity" />
+        <activity android:name=".ui.activity.ProfileActivity" />
+        <activity android:name=".ui.activity.AppointmentActivity" />
+        <activity android:name=".ui.activity.MyConsultationActivity" />
+        <activity android:name=".ui.activity.ConsultationChatActivity" />
+        <activity android:name=".ui.activity.HelpActivity" />
+        <activity android:name=".ui.activity.MyHelpActivity" />
+        <activity android:name=".ui.activity.AuthorizationActivity" />
+        <activity android:name=".ui.activity.AiChatSessionListActivity" />
+        <activity android:name=".ui.activity.AiChatActivity" />
+        <activity android:name=".ui.activity.AiPlanActivity" />
+        <activity android:name=".ui.activity.ThemeActivity" />
+        <!-- 知识模块：我的收藏 / 浏览记录（此前漏注册，点入口直接 ActivityNotFoundException 崩溃） -->
+        <activity android:name=".ui.activity.FavoriteListActivity" />
+        <activity android:name=".ui.activity.BrowseHistoryActivity" />
+    </application>
+
+</manifest>

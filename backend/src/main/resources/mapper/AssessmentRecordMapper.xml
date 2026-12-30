@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mentalhealth.mapper.AssessmentRecordMapper">
+
+    <sql id="cols">id, user_id, scale_id, total_score, risk_level, result_text, create_time</sql>
+
+    <insert id="insert" parameterType="com.mentalhealth.entity.AssessmentRecord" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO assessment_record (user_id, scale_id, total_score, risk_level, result_text, create_time)
+        VALUES (#{userId}, #{scaleId}, #{totalScore}, #{riskLevel}, #{resultText}, NOW())
+    </insert>
+
+    <select id="selectById" resultType="com.mentalhealth.entity.AssessmentRecord">
+        SELECT <include refid="cols"/> FROM assessment_record WHERE id = #{id}
+    </select>
+
+    <select id="selectByUser" resultType="com.mentalhealth.entity.AssessmentRecord">
+        SELECT <include refid="cols"/> FROM assessment_record WHERE user_id = #{userId}
+        ORDER BY create_time DESC LIMIT #{offset}, #{size}
+    </select>
+
+    <select id="countByUser" resultType="long">
+        SELECT COUNT(*) FROM assessment_record WHERE user_id = #{userId}
+    </select>
+
+    <select id="selectLatestByUser" resultType="com.mentalhealth.entity.AssessmentRecord">
+        SELECT <include refid="cols"/> FROM assessment_record WHERE user_id = #{userId}
+        ORDER BY create_time DESC LIMIT 1
+    </select>
+
+    <select id="countAll" resultType="long">SELECT COUNT(*) FROM assessment_record</select>
+
+    <select id="countByRiskLevel" resultType="long">
+        SELECT COUNT(*) FROM assessment_record WHERE risk_level = #{riskLevel}
+    </select>
+
+    <select id="countByDate" resultType="long">
+        SELECT COUNT(*) FROM assessment_record WHERE create_time &gt;= #{start} AND create_time &lt; #{end}
+    </select>
+
+    <select id="selectRiskStudents" resultType="java.util.Map">
+        SELECT u.id AS userId, u.username, u.nickname, u.real_name AS realName, u.phone, u.college, u.grade,
+               MAX(ar.risk_level) AS riskLevel, MAX(ar.total_score) AS totalScore, MAX(ar.create_time) AS assessTime
+        FROM assessment_record ar
+        JOIN sys_user u ON ar.user_id = u.id
+        WHERE ar.risk_level &gt;= #{riskLevel}
+        GROUP BY u.id, u.username, u.nickname, u.real_name, u.phone, u.college, u.grade
+        ORDER BY riskLevel DESC, assessTime DESC
+    </select>
+
+    <select id="countGroupByScale" resultType="java.util.Map">
+        SELECT s.id AS scaleId, s.name AS scaleName, COUNT(ar.id) AS useCount
+        FROM assessment_record ar
+        JOIN scale s ON ar.scale_id = s.id
+        GROUP BY s.id, s.name
+        ORDER BY useCount DESC
+    </select>
+</mapper>

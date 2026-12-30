@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mentalhealth.mapper.SysPermissionMapper">
+
+    <select id="selectAll" resultType="com.mentalhealth.entity.SysPermission">
+        SELECT id, perm_name, perm_code, perm_type, parent_id FROM sys_permission ORDER BY id
+    </select>
+
+    <select id="selectByRoleId" resultType="com.mentalhealth.entity.SysPermission">
+        SELECT p.id, p.perm_name, p.perm_code, p.perm_type, p.parent_id
+        FROM sys_role_permission rp JOIN sys_permission p ON rp.permission_id = p.id
+        WHERE rp.role_id = #{roleId} ORDER BY p.id
+    </select>
+</mapper>

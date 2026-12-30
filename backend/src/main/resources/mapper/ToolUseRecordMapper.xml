@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mentalhealth.mapper.ToolUseRecordMapper">
+
+    <sql id="cols">id, user_id, tool_id, tool_name, duration, create_time</sql>
+
+    <insert id="insert" parameterType="com.mentalhealth.entity.ToolUseRecord" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO tool_use_record (user_id, tool_id, tool_name, duration, create_time)
+        VALUES (#{userId}, #{toolId}, #{toolName}, #{duration}, NOW())
+    </insert>
+
+    <select id="selectByUser" resultType="com.mentalhealth.entity.ToolUseRecord">
+        SELECT <include refid="cols"/> FROM tool_use_record
+        WHERE user_id = #{userId}
+        ORDER BY create_time DESC
+        LIMIT #{offset}, #{size}
+    </select>
+
+    <select id="countByUser" resultType="long">
+        SELECT COUNT(*) FROM tool_use_record WHERE user_id = #{userId}
+    </select>
+
+</mapper>

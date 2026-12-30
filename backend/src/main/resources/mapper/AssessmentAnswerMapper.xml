@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mentalhealth.mapper.AssessmentAnswerMapper">
+
+    <insert id="insertBatch">
+        INSERT INTO assessment_answer (record_id, question_id, answer, score) VALUES
+        <foreach collection="list" item="a" separator=",">
+            (#{a.recordId}, #{a.questionId}, #{a.answer}, #{a.score})
+        </foreach>
+    </insert>
+
+    <select id="selectByRecordId" resultType="com.mentalhealth.entity.AssessmentAnswer">
+        SELECT id, record_id, question_id, answer, score FROM assessment_answer WHERE record_id = #{recordId}
+    </select>
+</mapper>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mentalhealth.mapper.KnowledgeMapper">
+    <sql id="cols">id, category_id, title, content, cover, author, tags, view_count, status, create_time</sql>
+    <select id="selectList" resultType="com.mentalhealth.entity.Knowledge">
+        SELECT <include refid="cols"/> FROM knowledge
+        <where>
+            <if test="categoryId != null">AND category_id = #{categoryId}</if>
+            <if test="keyword != null and keyword != ''">
+                AND (title LIKE CONCAT('%',#{keyword},'%') OR content LIKE CONCAT('%',#{keyword},'%') OR tags LIKE CONCAT('%',#{keyword},'%'))
+            </if>
+            <if test="status != null">AND status = #{status}</if>
+        </where>
+        ORDER BY create_time DESC LIMIT #{offset}, #{size}
+    </select>
+    <select id="countList" resultType="long">
+        SELECT COUNT(*) FROM knowledge
+        <where>
+            <if test="categoryId != null">AND category_id = #{categoryId}</if>
+            <if test="keyword != null and keyword != ''">
+                AND (title LIKE CONCAT('%',#{keyword},'%') OR content LIKE CONCAT('%',#{keyword},'%') OR tags LIKE CONCAT('%',#{keyword},'%'))
+            </if>
+            <if test="status != null">AND status = #{status}</if>
+        </where>
+    </select>
+    <select id="selectById" resultType="com.mentalhealth.entity.Knowledge">
+        SELECT <include refid="cols"/> FROM knowledge WHERE id = #{id}
+    </select>
+    <update id="incrementView">UPDATE knowledge SET view_count = view_count + 1 WHERE id = #{id}</update>
+    <insert id="insert" parameterType="com.mentalhealth.entity.Knowledge" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO knowledge (category_id, title, content, cover, author, tags, view_count, status, create_time)
+        VALUES (#{categoryId}, #{title}, #{content}, #{cover}, #{author}, #{tags}, 0, #{status}, NOW())
+    </insert>
+    <update id="update" parameterType="com.mentalhealth.entity.Knowledge">
+        UPDATE knowledge
+        <set>
+            <if test="categoryId != null">category_id = #{categoryId},</if>
+            <if test="title != null">title = #{title},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="cover != null">cover = #{cover},</if>
+            <if test="author != null">author = #{author},</if>
+            <if test="tags != null">tags = #{tags},</if>
+            <if test="status != null">status = #{status},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+    <delete id="deleteById">DELETE FROM knowledge WHERE id = #{id}</delete>
+    <select id="countAll" resultType="long">SELECT COUNT(*) FROM knowledge</select>
+    <select id="selectTopN" resultType="com.mentalhealth.entity.Knowledge">
+        SELECT <include refid="cols"/> FROM knowledge WHERE status = 1 ORDER BY view_count DESC, id LIMIT #{limit}
+    </select>
+    <!-- 管理端知识库统计：按分类聚合文章数、发布数与浏览量 -->
+    <select id="countGroupByCategory" resultType="java.util.HashMap">
+        SELECT k.category_id AS categoryId,
+               COUNT(k.id) AS totalCount,
+               SUM(CASE WHEN k.status = 1 THEN 1 ELSE 0 END) AS publishedCount,
+               IFNULL(SUM(k.view_count), 0) AS viewCount
+        FROM knowledge k
+        GROUP BY k.category_id
+    </select>
+</mapper>

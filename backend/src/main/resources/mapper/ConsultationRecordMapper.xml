@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mentalhealth.mapper.ConsultationRecordMapper">
+
+    <sql id="cols">id, appointment_id, user_id, counselor_id, service_process, summary, create_time</sql>
+
+    <insert id="insert" parameterType="com.mentalhealth.entity.ConsultationRecord" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO consultation_record (appointment_id, user_id, counselor_id, service_process, summary, create_time)
+        VALUES (#{appointmentId}, #{userId}, #{counselorId}, #{serviceProcess}, #{summary}, NOW())
+    </insert>
+
+    <select id="selectById" resultType="com.mentalhealth.entity.ConsultationRecord">
+        SELECT <include refid="cols"/> FROM consultation_record WHERE id = #{id}
+    </select>
+
+    <select id="selectByAppointmentId" resultType="com.mentalhealth.entity.ConsultationRecord">
+        SELECT <include refid="cols"/> FROM consultation_record WHERE appointment_id = #{appointmentId} LIMIT 1
+    </select>
+
+    <select id="selectByUser" resultType="com.mentalhealth.entity.ConsultationRecord">
+        SELECT <include refid="cols"/> FROM consultation_record WHERE user_id = #{userId}
+        ORDER BY create_time DESC LIMIT #{offset}, #{size}
+    </select>
+
+    <select id="countByUser" resultType="long">
+        SELECT COUNT(*) FROM consultation_record WHERE user_id = #{userId}
+    </select>
+
+    <select id="selectByCounselor" resultType="com.mentalhealth.entity.ConsultationRecord">
+        SELECT <include refid="cols"/> FROM consultation_record WHERE counselor_id = #{counselorId}
+        ORDER BY create_time DESC LIMIT #{offset}, #{size}
+    </select>
+
+    <select id="countByCounselor" resultType="long">
+        SELECT COUNT(*) FROM consultation_record WHERE counselor_id = #{counselorId}
+    </select>
+
+    <select id="countAll" resultType="long">SELECT COUNT(*) FROM consultation_record</select>
+</mapper>

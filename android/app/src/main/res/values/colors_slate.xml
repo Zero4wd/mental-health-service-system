@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 墨韵灰 · slate · 由 生成主题资源.py 自动生成，请勿手工修改 -->
+<resources>
+    <color name="slate_primary">#4A5568</color>
+    <color name="slate_primary_dark">#262C37</color>
+    <color name="slate_primary_light">#B9BEC7</color>
+    <color name="slate_primary_soft">#E7E7E9</color>
+    <color name="slate_primary_container">#F3F3F4</color>
+    <color name="slate_accent">#C5AA94</color>
+    <color name="slate_accent_soft">#F0EFED</color>
+    <color name="slate_text_primary">#222223</color>
+    <color name="slate_text_secondary">#636364</color>
+    <color name="slate_text_tertiary">#979798</color>
+    <color name="slate_divider">#E4E4E5</color>
+    <color name="slate_border_strong">#D1D1D4</color>
+    <color name="slate_surface_muted">#F9F9F9</color>
+    <color name="slate_surface_sunken">#F0F0F1</color>
+    <color name="slate_bg_page">#F6F6F7</color>
+    <color name="slate_chip_bg">#E7E7E9</color>
+    <color name="slate_risk_low">#649876</color>
+    <color name="slate_risk_mid">#CA9643</color>
+    <color name="slate_risk_high">#CE736E</color>
+    <color name="slate_risk_severe">#A74540</color>
+    <color name="slate_container_lowest">#FDFDFD</color>
+    <color name="slate_container_low">#FBFBFB</color>
+    <color name="slate_container">#F8F8F8</color>
+    <color name="slate_container_high">#F4F4F5</color>
+    <color name="slate_container_highest">#EFEFF0</color>
+</resources>

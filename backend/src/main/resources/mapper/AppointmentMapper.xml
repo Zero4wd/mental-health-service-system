@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mentalhealth.mapper.AppointmentMapper">
+
+    <sql id="cols">id, user_id, counselor_id, appointment_time, reason, status, cancel_reason, create_time</sql>
+
+    <insert id="insert" parameterType="com.mentalhealth.entity.Appointment" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO appointment (user_id, counselor_id, appointment_time, reason, status, cancel_reason, create_time)
+        VALUES (#{userId}, #{counselorId}, #{appointmentTime}, #{reason}, #{status}, #{cancelReason}, NOW())
+    </insert>
+
+    <select id="selectById" resultType="com.mentalhealth.entity.Appointment">
+        SELECT <include refid="cols"/> FROM appointment WHERE id = #{id}
+    </select>
+
+    <select id="selectByUser" resultType="com.mentalhealth.entity.Appointment">
+        SELECT <include refid="cols"/> FROM appointment WHERE user_id = #{userId}
+        ORDER BY appointment_time DESC LIMIT #{offset}, #{size}
+    </select>
+
+    <select id="countByUser" resultType="long">
+        SELECT COUNT(*) FROM appointment WHERE user_id = #{userId}
+    </select>
+
+    <select id="selectByCounselor" resultType="com.mentalhealth.entity.Appointment">
+        SELECT <include refid="cols"/> FROM appointment WHERE counselor_id = #{counselorId}
+        <if test="status != null">AND status = #{status}</if>
+        ORDER BY appointment_time DESC LIMIT #{offset}, #{size}
+    </select>
+
+    <select id="countByCounselor" resultType="long">
+        SELECT COUNT(*) FROM appointment WHERE counselor_id = #{counselorId}
+        <if test="status != null">AND status = #{status}</if>
+    </select>
+
+    <select id="selectAll" resultType="com.mentalhealth.entity.Appointment">
+        SELECT <include refid="cols"/> FROM appointment
+        <where>
+            <if test="status != null">AND status = #{status}</if>
+        </where>
+        ORDER BY appointment_time DESC LIMIT #{offset}, #{size}
+    </select>
+
+    <select id="countAll" resultType="long">
+        SELECT COUNT(*) FROM appointment
+        <where>
+            <if test="status != null">AND status = #{status}</if>
+        </where>
+    </select>
+
+    <update id="updateStatus">
+        UPDATE appointment SET status = #{status}, cancel_reason = #{cancelReason} WHERE id = #{id}
+    </update>
+
+    <update id="update" parameterType="com.mentalhealth.entity.Appointment">
+        UPDATE appointment
+        <set>
+            <if test="appointmentTime != null">appointment_time = #{appointmentTime},</if>
+            <if test="reason != null">reason = #{reason},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="cancelReason != null">cancel_reason = #{cancelReason},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">DELETE FROM appointment WHERE id = #{id}</delete>
+
+    <select id="selectAllByCounselor" resultType="com.mentalhealth.entity.Appointment">
+        SELECT <include refid="cols"/> FROM appointment WHERE counselor_id = #{counselorId}
+        ORDER BY appointment_time ASC
+    </select>
+
+    <select id="countDistinctStudentsByCounselor" resultType="long">
+        SELECT COUNT(DISTINCT user_id) FROM appointment WHERE counselor_id = #{counselorId} AND status != 3
+    </select>
+
+    <select id="countByDate" resultType="long">
+        SELECT COUNT(*) FROM appointment WHERE create_time &gt;= #{start} AND create_time &lt; #{end}
+    </select>
+
+    <select id="selectTodayByCounselor" resultType="com.mentalhealth.entity.Appointment">
+        SELECT <include refid="cols"/> FROM appointment
+        WHERE counselor_id = #{counselorId} AND appointment_time &gt;= #{start} AND appointment_time &lt; #{end}
+        ORDER BY appointment_time ASC
+    </select>
+</mapper>

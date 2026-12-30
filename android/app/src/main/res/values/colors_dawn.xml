@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 晨曦橙 · dawn · 由 生成主题资源.py 自动生成，请勿手工修改 -->
+<resources>
+    <color name="dawn_primary">#E8612C</color>
+    <color name="dawn_primary_dark">#852D0B</color>
+    <color name="dawn_primary_light">#EAC8BB</color>
+    <color name="dawn_primary_soft">#F3EDEB</color>
+    <color name="dawn_primary_container">#F8F6F6</color>
+    <color name="dawn_accent">#F4C97B</color>
+    <color name="dawn_accent_soft">#F5F2ED</color>
+    <color name="dawn_text_primary">#252220</color>
+    <color name="dawn_text_secondary">#69635E</color>
+    <color name="dawn_text_tertiary">#9C9893</color>
+    <color name="dawn_divider">#EAE4DF</color>
+    <color name="dawn_border_strong">#DCD2C9</color>
+    <color name="dawn_surface_muted">#F9F9F8</color>
+    <color name="dawn_surface_sunken">#F2F0EE</color>
+    <color name="dawn_bg_page">#FBF8F5</color>
+    <color name="dawn_chip_bg">#F3EDEB</color>
+    <color name="dawn_risk_low">#4DAB7D</color>
+    <color name="dawn_risk_mid">#EA9F37</color>
+    <color name="dawn_risk_high">#E6726A</color>
+    <color name="dawn_risk_severe">#C1443B</color>
+    <color name="dawn_container_lowest">#FDFDFD</color>
+    <color name="dawn_container_low">#FBFBFB</color>
+    <color name="dawn_container">#F9F8F8</color>
+    <color name="dawn_container_high">#F6F4F3</color>
+    <color name="dawn_container_highest">#F2EFEC</color>
+</resources>

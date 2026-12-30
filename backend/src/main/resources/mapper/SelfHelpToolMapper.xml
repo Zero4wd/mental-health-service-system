@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mentalhealth.mapper.SelfHelpToolMapper">
+    <sql id="cols">id, name, type, content, audio_url, duration, tags, status</sql>
+    <select id="selectList" resultType="com.mentalhealth.entity.SelfHelpTool">
+        SELECT <include refid="cols"/> FROM self_help_tool
+        <where>
+            status = 1
+            <if test="type != null">AND type = #{type}</if>
+        </where>
+        ORDER BY id
+    </select>
+    <select id="selectAll" resultType="com.mentalhealth.entity.SelfHelpTool">
+        SELECT <include refid="cols"/> FROM self_help_tool ORDER BY id
+    </select>
+    <select id="selectById" resultType="com.mentalhealth.entity.SelfHelpTool">
+        SELECT <include refid="cols"/> FROM self_help_tool WHERE id = #{id}
+    </select>
+    <insert id="insert" parameterType="com.mentalhealth.entity.SelfHelpTool" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO self_help_tool (name, type, content, audio_url, duration, tags, status)
+        VALUES (#{name}, #{type}, #{content}, #{audioUrl}, #{duration}, #{tags}, #{status})
+    </insert>
+    <update id="update" parameterType="com.mentalhealth.entity.SelfHelpTool">
+        UPDATE self_help_tool
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="type != null">type = #{type},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="audioUrl != null">audio_url = #{audioUrl},</if>
+            <if test="duration != null">duration = #{duration},</if>
+            <if test="tags != null">tags = #{tags},</if>
+            <if test="status != null">status = #{status},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+    <delete id="deleteById">DELETE FROM self_help_tool WHERE id = #{id}</delete>
+    <select id="countAll" resultType="long">SELECT COUNT(*) FROM self_help_tool</select>
+    <select id="selectTopN" resultType="com.mentalhealth.entity.SelfHelpTool">
+        SELECT <include refid="cols"/> FROM self_help_tool WHERE status = 1 ORDER BY id LIMIT #{limit}
+    </select>
+</mapper>

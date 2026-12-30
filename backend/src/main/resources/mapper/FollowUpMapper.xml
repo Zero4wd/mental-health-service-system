@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mentalhealth.mapper.FollowUpMapper">
+
+    <sql id="cols">id, consultation_id, user_id, counselor_id, follow_up_time, content, status</sql>
+
+    <insert id="insert" parameterType="com.mentalhealth.entity.FollowUp" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO follow_up (consultation_id, user_id, counselor_id, follow_up_time, content, status)
+        VALUES (#{consultationId}, #{userId}, #{counselorId}, #{followUpTime}, #{content}, #{status})
+    </insert>
+
+    <select id="selectById" resultType="com.mentalhealth.entity.FollowUp">
+        SELECT <include refid="cols"/> FROM follow_up WHERE id = #{id}
+    </select>
+
+    <select id="selectByCounselor" resultType="com.mentalhealth.entity.FollowUp">
+        SELECT <include refid="cols"/> FROM follow_up WHERE counselor_id = #{counselorId}
+        <if test="status != null">AND status = #{status}</if>
+        ORDER BY follow_up_time ASC LIMIT #{offset}, #{size}
+    </select>
+
+    <select id="countByCounselor" resultType="long">
+        SELECT COUNT(*) FROM follow_up WHERE counselor_id = #{counselorId}
+        <if test="status != null">AND status = #{status}</if>
+    </select>
+
+    <update id="updateStatus">
+        UPDATE follow_up SET status = #{status} WHERE id = #{id}
+    </update>
+
+    <select id="selectReminders" resultType="com.mentalhealth.entity.FollowUp">
+        SELECT <include refid="cols"/> FROM follow_up
+        WHERE counselor_id = #{counselorId} AND status = 0
+        AND (follow_up_time &lt;= #{inOneDay} OR follow_up_time &lt;= #{overdue})
+        ORDER BY follow_up_time ASC
+    </select>
+</mapper>

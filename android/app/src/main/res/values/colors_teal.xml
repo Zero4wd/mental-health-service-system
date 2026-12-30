@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 松石绿 · teal · 由 生成主题资源.py 自动生成，请勿手工修改 -->
+<resources>
+    <color name="teal_primary">#2F7A6C</color>
+    <color name="teal_primary_dark">#174139</color>
+    <color name="teal_primary_light">#ABD1CA</color>
+    <color name="teal_primary_soft">#E4EAE9</color>
+    <color name="teal_primary_container">#F2F4F4</color>
+    <color name="teal_accent">#E8B797</color>
+    <color name="teal_accent_soft">#F5F2F0</color>
+    <color name="teal_text_primary">#242321</color>
+    <color name="teal_text_secondary">#666561</color>
+    <color name="teal_text_tertiary">#9A9995</color>
+    <color name="teal_divider">#E7E6E2</color>
+    <color name="teal_border_strong">#D9D5CC</color>
+    <color name="teal_surface_muted">#F9F9F9</color>
+    <color name="teal_surface_sunken">#F1F1EF</color>
+    <color name="teal_bg_page">#F8F7F4</color>
+    <color name="teal_chip_bg">#E4EAE9</color>
+    <color name="teal_risk_low">#569C76</color>
+    <color name="teal_risk_mid">#DC9F44</color>
+    <color name="teal_risk_high">#D97B71</color>
+    <color name="teal_risk_severe">#B34D43</color>
+    <color name="teal_container_lowest">#FDFDFD</color>
+    <color name="teal_container_low">#FBFBFB</color>
+    <color name="teal_container">#F9F9F8</color>
+    <color name="teal_container_high">#F5F5F3</color>
+    <color name="teal_container_highest">#F1F0EE</color>
+</resources>

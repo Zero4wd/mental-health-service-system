@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mentalhealth.mapper.ConsultationMessageMapper">
+
+    <sql id="cols">id, consultation_id, user_id, counselor_id, content, msg_type, is_read, create_time</sql>
+
+    <insert id="insert" parameterType="com.mentalhealth.entity.ConsultationMessage" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO consultation_message (consultation_id, user_id, counselor_id, content, msg_type, is_read, create_time)
+        VALUES (#{consultationId}, #{userId}, #{counselorId}, #{content}, #{msgType}, #{isRead}, NOW())
+    </insert>
+
+    <select id="selectByConsultationId" resultType="com.mentalhealth.entity.ConsultationMessage">
+        SELECT <include refid="cols"/> FROM consultation_message
+        WHERE consultation_id = #{consultationId} ORDER BY create_time ASC
+    </select>
+
+    <select id="selectByUser" resultType="com.mentalhealth.entity.ConsultationMessage">
+        SELECT <include refid="cols"/> FROM consultation_message
+        WHERE user_id = #{userId}
+        ORDER BY create_time DESC
+        LIMIT #{offset}, #{size}
+    </select>
+
+    <update id="updateRead">
+        UPDATE consultation_message SET is_read = 1
+        WHERE consultation_id = #{consultationId} AND msg_type = #{msgType}
+    </update>
+
+    <select id="countUnread" resultType="long">
+        SELECT COUNT(*) FROM consultation_message
+        WHERE consultation_id = #{consultationId} AND msg_type = #{msgType} AND is_read = 0
+    </select>
+</mapper>

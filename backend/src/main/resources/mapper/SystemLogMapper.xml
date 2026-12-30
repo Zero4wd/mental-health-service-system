@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mentalhealth.mapper.SystemLogMapper">
+
+    <sql id="cols">id, user_id, action, detail, ip, create_time</sql>
+
+    <insert id="insert" parameterType="com.mentalhealth.entity.SystemLog" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO system_log (user_id, action, detail, ip, create_time)
+        VALUES (#{userId}, #{action}, #{detail}, #{ip}, NOW())
+    </insert>
+
+    <select id="selectAll" resultType="com.mentalhealth.entity.SystemLog">
+        SELECT <include refid="cols"/> FROM system_log
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (action LIKE CONCAT('%',#{keyword},'%') OR detail LIKE CONCAT('%',#{keyword},'%'))
+            </if>
+        </where>
+        ORDER BY create_time DESC LIMIT #{offset}, #{size}
+    </select>
+
+    <select id="countAll" resultType="long">
+        SELECT COUNT(*) FROM system_log
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (action LIKE CONCAT('%',#{keyword},'%') OR detail LIKE CONCAT('%',#{keyword},'%'))
+            </if>
+        </where>
+    </select>
+</mapper>

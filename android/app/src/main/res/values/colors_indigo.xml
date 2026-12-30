@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 靛蓝静谧 · indigo · 由 生成主题资源.py 自动生成，请勿手工修改 -->
+<resources>
+    <color name="indigo_primary">#3F5FBF</color>
+    <color name="indigo_primary_dark">#1F3065</color>
+    <color name="indigo_primary_light">#BEC6DF</color>
+    <color name="indigo_primary_soft">#EAECF0</color>
+    <color name="indigo_primary_container">#F5F6F7</color>
+    <color name="indigo_accent">#82C6BF</color>
+    <color name="indigo_accent_soft">#EBEFEF</color>
+    <color name="indigo_text_primary">#202125</color>
+    <color name="indigo_text_secondary">#5E6069</color>
+    <color name="indigo_text_tertiary">#93959C</color>
+    <color name="indigo_divider">#DFE1EA</color>
+    <color name="indigo_border_strong">#C9CCDC</color>
+    <color name="indigo_surface_muted">#F8F9F9</color>
+    <color name="indigo_surface_sunken">#EEEFF2</color>
+    <color name="indigo_bg_page">#F7F8FC</color>
+    <color name="indigo_chip_bg">#EAECF0</color>
+    <color name="indigo_risk_low">#529C7D</color>
+    <color name="indigo_risk_mid">#D49A41</color>
+    <color name="indigo_risk_high">#D9756D</color>
+    <color name="indigo_risk_severe">#B2473E</color>
+    <color name="indigo_container_lowest">#FDFDFD</color>
+    <color name="indigo_container_low">#FBFBFB</color>
+    <color name="indigo_container">#F8F8F9</color>
+    <color name="indigo_container_high">#F3F3F6</color>
+    <color name="indigo_container_highest">#ECEDF2</color>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 玫瑰粉 · rose · 由 生成主题资源.py 自动生成，请勿手工修改 -->
+<resources>
+    <color name="rose_primary">#C05B7C</color>
+    <color name="rose_primary_dark">#6C273E</color>
+    <color name="rose_primary_light">#E1C7CF</color>
+    <color name="rose_primary_soft">#F1EDEE</color>
+    <color name="rose_primary_container">#F8F6F7</color>
+    <color name="rose_accent">#80BDC0</color>
+    <color name="rose_accent_soft">#EBEEEF</color>
+    <color name="rose_text_primary">#252021</color>
+    <color name="rose_text_secondary">#695E60</color>
+    <color name="rose_text_tertiary">#9C9395</color>
+    <color name="rose_divider">#EADFE1</color>
+    <color name="rose_border_strong">#DCC9CC</color>
+    <color name="rose_surface_muted">#F9F8F9</color>
+    <color name="rose_surface_sunken">#F2EEEF</color>
+    <color name="rose_bg_page">#FCF7F8</color>
+    <color name="rose_chip_bg">#F1EDEE</color>
+    <color name="rose_risk_low">#649D7A</color>
+    <color name="rose_risk_mid">#CE9A46</color>
+    <color name="rose_risk_high">#D6727D</color>
+    <color name="rose_risk_severe">#AF444F</color>
+    <color name="rose_container_lowest">#FDFDFD</color>
+    <color name="rose_container_low">#FBFBFB</color>
+    <color name="rose_container">#F9F8F8</color>
+    <color name="rose_container_high">#F6F3F3</color>
+    <color name="rose_container_highest">#F2ECED</color>
+</resources>

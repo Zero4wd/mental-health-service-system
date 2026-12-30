@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 紫罗兰 · violet · 由 生成主题资源.py 自动生成，请勿手工修改 -->
+<resources>
+    <color name="violet_primary">#7A4FBF</color>
+    <color name="violet_primary_dark">#3E2369</color>
+    <color name="violet_primary_light">#CEC3DF</color>
+    <color name="violet_primary_soft">#EEECF1</color>
+    <color name="violet_primary_container">#F6F6F7</color>
+    <color name="violet_accent">#E7B0C6</color>
+    <color name="violet_accent_soft">#F7F3F5</color>
+    <color name="violet_text_primary">#222025</color>
+    <color name="violet_text_secondary">#635F68</color>
+    <color name="violet_text_tertiary">#98949C</color>
+    <color name="violet_divider">#E4DFEA</color>
+    <color name="violet_border_strong">#D2C9DC</color>
+    <color name="violet_surface_muted">#F9F8F9</color>
+    <color name="violet_surface_sunken">#F0EEF2</color>
+    <color name="violet_bg_page">#FAF8FC</color>
+    <color name="violet_chip_bg">#EEECF1</color>
+    <color name="violet_risk_low">#609C78</color>
+    <color name="violet_risk_mid">#CE9643</color>
+    <color name="violet_risk_high">#D3737F</color>
+    <color name="violet_risk_severe">#AC4552</color>
+    <color name="violet_container_lowest">#FDFDFD</color>
+    <color name="violet_container_low">#FBFBFB</color>
+    <color name="violet_container">#F8F8F9</color>
+    <color name="violet_container_high">#F4F3F6</color>
+    <color name="violet_container_highest">#EFEDF2</color>
+</resources>

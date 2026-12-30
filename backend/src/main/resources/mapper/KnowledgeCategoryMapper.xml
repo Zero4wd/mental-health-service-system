@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mentalhealth.mapper.KnowledgeCategoryMapper">
+
+    <select id="selectAll" resultType="com.mentalhealth.entity.KnowledgeCategory">
+        SELECT id, name, sort FROM knowledge_category ORDER BY sort, id
+    </select>
+
+    <select id="selectById" resultType="com.mentalhealth.entity.KnowledgeCategory">
+        SELECT id, name, sort FROM knowledge_category WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.mentalhealth.entity.KnowledgeCategory" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO knowledge_category (name, sort) VALUES (#{name}, #{sort})
+    </insert>
+
+    <update id="update" parameterType="com.mentalhealth.entity.KnowledgeCategory">
+        UPDATE knowledge_category SET name = #{name}, sort = #{sort} WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">DELETE FROM knowledge_category WHERE id = #{id}</delete>
+</mapper>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  release 语义（main）：默认禁止明文 HTTP，强制走 HTTPS。
+
+  ⚠️ 注意：不要在 <debug-overrides> 里嵌套 <domain-config>。
+  Android 7~9（API 24~28）的 XmlConfigSource 解析器会直接抛
+  "Nested domain-config not allowed in debug-overrides"，
+  导致 network_security_config.xml 整体解析失败 →
+  okhttp 取信任锚时崩溃 → OkHttpClient 无法创建 → 整个网络层瘫痪。
+  需要放行明文的回环地址请改用 src/debug 下的同名资源覆盖本文件。
+-->
+<network-security-config>
+    <!-- 默认规则：禁止明文 HTTP，强制走 HTTPS -->
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

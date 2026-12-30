@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mentalhealth.mapper.ScaleQuestionMapper">
+
+    <sql id="cols">id, scale_id, question_no, content, options, sort</sql>
+
+    <select id="selectByScaleId" resultType="com.mentalhealth.entity.ScaleQuestion">
+        SELECT <include refid="cols"/> FROM scale_question WHERE scale_id = #{scaleId} ORDER BY sort, question_no
+    </select>
+
+    <select id="selectById" resultType="com.mentalhealth.entity.ScaleQuestion">
+        SELECT <include refid="cols"/> FROM scale_question WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.mentalhealth.entity.ScaleQuestion" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO scale_question (scale_id, question_no, content, options, sort)
+        VALUES (#{scaleId}, #{questionNo}, #{content}, #{options}, #{sort})
+    </insert>
+
+    <insert id="insertBatch">
+        INSERT INTO scale_question (scale_id, question_no, content, options, sort) VALUES
+        <foreach collection="list" item="q" separator=",">
+            (#{q.scaleId}, #{q.questionNo}, #{q.content}, #{q.options}, #{q.sort})
+        </foreach>
+    </insert>
+
+    <delete id="deleteByScaleId">DELETE FROM scale_question WHERE scale_id = #{scaleId}</delete>
+</mapper>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 鼠尾草 · sage · 由 生成主题资源.py 自动生成，请勿手工修改 -->
+<resources>
+    <color name="sage_primary">#4F8A5B</color>
+    <color name="sage_primary_dark">#28492F</color>
+    <color name="sage_primary_light">#BDD1C1</color>
+    <color name="sage_primary_soft">#E9ECE9</color>
+    <color name="sage_primary_container">#F4F5F4</color>
+    <color name="sage_accent">#E0BC79</color>
+    <color name="sage_accent_soft">#F2F0EC</color>
+    <color name="sage_text_primary">#222421</color>
+    <color name="sage_text_secondary">#636660</color>
+    <color name="sage_text_tertiary">#989A95</color>
+    <color name="sage_divider">#E4E8E1</color>
+    <color name="sage_border_strong">#D2D9CB</color>
+    <color name="sage_surface_muted">#F9F9F9</color>
+    <color name="sage_surface_sunken">#F0F1EF</color>
+    <color name="sage_bg_page">#F7F9F5</color>
+    <color name="sage_chip_bg">#E9ECE9</color>
+    <color name="sage_risk_low">#609C70</color>
+    <color name="sage_risk_mid">#CE9C44</color>
+    <color name="sage_risk_high">#CF7970</color>
+    <color name="sage_risk_severe">#A84B41</color>
+    <color name="sage_container_lowest">#FDFDFD</color>
+    <color name="sage_container_low">#FBFBFB</color>
+    <color name="sage_container">#F8F9F8</color>
+    <color name="sage_container_high">#F4F5F3</color>
+    <color name="sage_container_highest">#EFF1EE</color>
+</resources>

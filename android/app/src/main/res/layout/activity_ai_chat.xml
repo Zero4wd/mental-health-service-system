@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/mhColorBgPage"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/tvSessionTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="AI 心理助手"
+            android:textColor="?attr/mhColorTextPrimary"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/messageList"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="12dp" />
+
+        <!-- 空会话引导：无任何消息时展示，避免新会话页面一片空白让人误以为功能不可用 -->
+        <LinearLayout
+            android:id="@+id/emptyChatView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="28dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🌤️"
+                android:textSize="40sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="我是小晴，你的 AI 心理伙伴"
+                android:textColor="?attr/mhColorTextPrimary"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:lineSpacingExtra="3dp"
+                android:text="有什么想聊的都可以告诉我，我会认真倾听并给出建议。\n你也可以点击下面的问题快速开始。"
+                android:textColor="?attr/mhColorTextSecondary"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/quickAsk1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:background="@drawable/bg_chip"
+                android:padding="12dp"
+                android:text="我最近压力很大，总是睡不好"
+                android:textColor="?attr/mhColorTextPrimary"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/quickAsk2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_chip"
+                android:padding="12dp"
+                android:text="心情低落的时候可以做哪些放松练习？"
+                android:textColor="?attr/mhColorTextPrimary"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/quickAsk3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_chip"
+                android:padding="12dp"
+                android:text="我有点害怕去咨询，该怎么迈出第一步？"
+                android:textColor="?attr/mhColorTextPrimary"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+    <!-- AI 模型未配置提示（默认隐藏，modelReady=false 时显示）-->
+    <TextView
+        android:id="@+id/tvAiWarn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_chip"
+        android:padding="10dp"
+        android:text="⚠️ AI 模型尚未配置，当前回复为系统预设建议。请联系管理员在「AI 对话配置」中填入 API Key。"
+        android:textColor="?attr/mhColorTextPrimary"
+        android:textSize="12sp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
+        <EditText
+            android:id="@+id/etInput"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="输入你想说的话..."
+            android:inputType="textMultiLine"
+            android:maxLines="4"
+            android:padding="10dp"
+            android:textColor="?attr/mhColorTextPrimary"
+            android:textColorHint="?attr/mhColorTextSecondary"
+            android:textSize="15sp" />
+
+        <Button
+            android:id="@+id/btnSend"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="发送"
+            android:textColor="@color/white" />
+
+    </LinearLayout>
+
+</LinearLayout>

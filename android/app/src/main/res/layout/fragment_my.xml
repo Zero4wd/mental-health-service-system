@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/mhColorBgPage"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/white"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:id="@+id/userName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="同学"
+                android:textColor="?attr/mhColorTextPrimary"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/userInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="?attr/mhColorTextSecondary"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="心理健康服务"
+            android:textColor="?attr/mhColorTextPrimary"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/rowCheckin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@color/white"
+            android:padding="16dp"
+            android:text="心情打卡"
+            android:textColor="?attr/mhColorTextPrimary"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/rowTrend"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:background="@color/white"
+            android:padding="16dp"
+            android:text="情绪趋势"
+            android:textColor="?attr/mhColorTextPrimary"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/rowTool"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:background="@color/white"
+            android:padding="16dp"
+            android:text="自助工具"
+            android:textColor="?attr/mhColorTextPrimary"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/rowFavorite"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:background="@color/white"
+            android:padding="16dp"
+            android:text="我的收藏"
+            android:textColor="?attr/mhColorTextPrimary"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/rowProfile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:background="@color/white"
+            android:padding="16dp"
+            android:text="心理健康档案"
+            android:textColor="?attr/mhColorTextPrimary"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/rowConsultation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:background="@color/white"
+            android:padding="16dp"
+            android:text="我的咨询"
+            android:textColor="?attr/mhColorTextPrimary"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/rowHelp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:background="@color/white"
+            android:padding="16dp"
+            android:text="我要求助"
+            android:textColor="?attr/mhColorTextPrimary"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/rowMyHelp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:background="@color/white"
+            android:padding="16dp"
+            android:text="我的求助"
+            android:textColor="?attr/mhColorTextPrimary"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/rowAuthorization"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:background="@color/white"
+            android:padding="16dp"
+            android:text="隐私授权"
+            android:textColor="?attr/mhColorTextPrimary"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/rowTheme"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:background="@color/white"
+            android:padding="16dp"
+            android:text="主题风格"
+            android:textColor="?attr/mhColorTextPrimary"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="界面与配色随主题实时切换，支持 7 套预设风格与自定义主色"
+            android:textColor="?attr/mhColorTextTertiary"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/btnLogout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/logout"
+            android:textColor="@color/white" />
+
+    </LinearLayout>
+</ScrollView>

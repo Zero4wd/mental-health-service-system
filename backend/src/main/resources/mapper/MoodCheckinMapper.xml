@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mentalhealth.mapper.MoodCheckinMapper">
+    <sql id="cols">id, user_id, mood, emotion_tags, stress_level, sleep_hours, study_status, description, checkin_date, create_time</sql>
+    <insert id="insert" parameterType="com.mentalhealth.entity.MoodCheckin" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO mood_checkin (user_id, mood, emotion_tags, stress_level, sleep_hours, study_status, description, checkin_date, create_time)
+        VALUES (#{userId}, #{mood}, #{emotionTags}, #{stressLevel}, #{sleepHours}, #{studyStatus}, #{description}, #{checkinDate}, NOW())
+    </insert>
+    <select id="selectByUserAndDate" resultType="com.mentalhealth.entity.MoodCheckin">
+        SELECT <include refid="cols"/> FROM mood_checkin WHERE user_id = #{userId} AND checkin_date = #{checkinDate} LIMIT 1
+    </select>
+    <select id="selectHistory" resultType="com.mentalhealth.entity.MoodCheckin">
+        SELECT <include refid="cols"/> FROM mood_checkin WHERE user_id = #{userId}
+        ORDER BY checkin_date DESC LIMIT #{offset}, #{size}
+    </select>
+    <select id="countHistory" resultType="long">
+        SELECT COUNT(*) FROM mood_checkin WHERE user_id = #{userId}
+    </select>
+    <select id="selectByDateRange" resultType="com.mentalhealth.entity.MoodCheckin">
+        SELECT <include refid="cols"/> FROM mood_checkin
+        WHERE user_id = #{userId} AND checkin_date &gt;= #{start} AND checkin_date &lt;= #{end}
+        ORDER BY checkin_date ASC
+    </select>
+    <select id="countAll" resultType="long">SELECT COUNT(*) FROM mood_checkin</select>
+    <select id="countByDate" resultType="long">
+        SELECT COUNT(*) FROM mood_checkin WHERE checkin_date &gt;= #{start} AND checkin_date &lt; #{end}
+    </select>
+    <select id="countToday" resultType="long">
+        SELECT COUNT(*) FROM mood_checkin WHERE checkin_date = #{date}
+    </select>
+    <select id="selectRecentByUserId" resultType="com.mentalhealth.entity.MoodCheckin">
+        SELECT <include refid="cols"/> FROM mood_checkin WHERE user_id = #{userId} ORDER BY checkin_date DESC LIMIT #{limit}
+    </select>
+    <select id="selectLatestByUserId" resultType="com.mentalhealth.entity.MoodCheckin">
+        SELECT <include refid="cols"/> FROM mood_checkin WHERE user_id = #{userId} ORDER BY checkin_date DESC LIMIT 1
+    </select>
+</mapper>
